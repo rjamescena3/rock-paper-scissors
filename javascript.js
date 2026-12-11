@@ -3,10 +3,59 @@ console.log("Rock Paper Scissors");
 let humanScore = 0;
 let computerScore = 0;
 
-//select RPS buttons
-const rockButton=document.querySelector("#rock");
-const paperButton=document.querySelector("#paper");
-const scissorsButton=document.querySelector("#scissors");
+// Select Buttons Container
+const buttonsContainer=document.querySelector("#buttons-container");
+
+// //Create Buttons Elements
+// const rockButton=document.createElement("button");
+// const paperButton=document.createElement("button");
+// const scissorsButton=document.createElement("button");
+// rockButton.id="rock";
+// rockButton.type="button";
+// rockButton.textContent="Rock";
+// paperButton.id="paper";
+// paperButton.type="button";
+// paperButton.textContent="Paper";
+// scissorsButton.id="scissors";
+// scissorsButton.type="button";
+// scissorsButton.textContent="Scissors";
+
+// //Put Buttons Elements inside Buttons Container
+// buttonsContainer.appendChild(rockButton);
+// buttonsContainer.appendChild(paperButton);
+// buttonsContainer.appendChild(scissorsButton);
+
+const choices=["paper","scissors","rock"];
+
+const renderButtons=()=>{
+    buttonsContainer.textContent="";
+
+for(let choice of choices){
+    console.log(choice);
+    const button=document.createElement("button");
+    button.id=choice;
+    button.type="button";
+    button.textContent=choice;
+    button.addEventListener("click",
+        ()=>{
+            playRound(choice, getComputerChoice());
+
+            shuffleChoices();
+            renderButtons();
+        }
+    );
+    buttonsContainer.appendChild(button);
+}
+}; 
+
+function shuffleChoices() {
+    choices.sort(() => Math.random()-0.5);
+}
+
+shuffleChoices();
+renderButtons();
+
+
 
 //select the Div results container
 const resultsDiv=document.querySelector("#results");
@@ -27,16 +76,16 @@ function getComputerChoice(){
     }
 }
 
-// Adding Event listener to RPS Buttons
-rockButton.addEventListener("click",()=>{
-   playRound("rock",getComputerChoice());
-});
-paperButton.addEventListener("click",()=>{
-  playRound("paper",getComputerChoice());
-});
-scissorsButton.addEventListener("click",()=>{
-  playRound("scissors",getComputerChoice());
-});
+// // Adding Event listener to RPS Buttons
+// rockButton.addEventListener("click",()=>{
+//    playRound("rock",getComputerChoice());
+// });
+// paperButton.addEventListener("click",()=>{
+//   playRound("paper",getComputerChoice());
+// });
+// scissorsButton.addEventListener("click",()=>{
+//   playRound("scissors",getComputerChoice());
+// });
 
 /*create a playRound function that takes in the human choice and computer choice 
 and returns the result of the round*/
