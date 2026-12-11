@@ -71,5 +71,4 @@ function playRound(humanChoice, computerChoice) {
         winnerDiv.textContent="Sorry! Next time, Computer wins the Game";
      }
 
-}
-
+} 
