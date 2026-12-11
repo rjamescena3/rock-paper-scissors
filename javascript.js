@@ -1,4 +1,4 @@
-console.log("Rock Paper Scissors");
+console.log("Rock Paper Scissors Game");
 
 let humanScore = 0;
 let computerScore = 0;
@@ -25,13 +25,12 @@ const buttonsContainer=document.querySelector("#buttons-container");
 // buttonsContainer.appendChild(paperButton);
 // buttonsContainer.appendChild(scissorsButton);
 
-const choices=["paper","scissors","rock"];
+const choices=["rock","paper","scissors"];
 
 const renderButtons=()=>{
     buttonsContainer.textContent="";
 
 for(let choice of choices){
-    console.log(choice);
     const button=document.createElement("button");
     button.id=choice;
     button.type="button";
@@ -39,7 +38,6 @@ for(let choice of choices){
     button.addEventListener("click",
         ()=>{
             playRound(choice, getComputerChoice());
-
             shuffleChoices();
             renderButtons();
         }
@@ -48,11 +46,12 @@ for(let choice of choices){
 }
 }; 
 
+//Create a function that will shuffle the buttons
 function shuffleChoices() {
     choices.sort(() => Math.random()-0.5);
 }
 
-shuffleChoices();
+//shuffleChoices();
 renderButtons();
 
 
