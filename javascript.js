@@ -1,30 +1,13 @@
 console.log("Rock Paper Scissors Game");
 
+// grobal variables that will store human or computer score
 let humanScore = 0;
 let computerScore = 0;
 
 // Select Buttons Container
 const buttonsContainer=document.querySelector("#buttons-container");
 
-// //Create Buttons Elements
-// const rockButton=document.createElement("button");
-// const paperButton=document.createElement("button");
-// const scissorsButton=document.createElement("button");
-// rockButton.id="rock";
-// rockButton.type="button";
-// rockButton.textContent="Rock";
-// paperButton.id="paper";
-// paperButton.type="button";
-// paperButton.textContent="Paper";
-// scissorsButton.id="scissors";
-// scissorsButton.type="button";
-// scissorsButton.textContent="Scissors";
-
-// //Put Buttons Elements inside Buttons Container
-// buttonsContainer.appendChild(rockButton);
-// buttonsContainer.appendChild(paperButton);
-// buttonsContainer.appendChild(scissorsButton);
-
+//Anarray that will display buttons
 const choices=["rock","paper","scissors"];
 
 const renderButtons=()=>{
@@ -48,13 +31,15 @@ for(let choice of choices){
 
 //Create a function that will shuffle the buttons
 function shuffleChoices() {
+    //prevent function to shuffle when game is over
+    if(humanScore===5 || computerScore===5){  
+        return;            
+    }
     choices.sort(() => Math.random()-0.5);
 }
 
 //shuffleChoices();
 renderButtons();
-
-
 
 //select the Div results container
 const resultsDiv=document.querySelector("#results");
@@ -74,17 +59,6 @@ function getComputerChoice(){
         return "scissors";
     }
 }
-
-// // Adding Event listener to RPS Buttons
-// rockButton.addEventListener("click",()=>{
-//    playRound("rock",getComputerChoice());
-// });
-// paperButton.addEventListener("click",()=>{
-//   playRound("paper",getComputerChoice());
-// });
-// scissorsButton.addEventListener("click",()=>{
-//   playRound("scissors",getComputerChoice());
-// });
 
 /*create a playRound function that takes in the human choice and computer choice 
 and returns the result of the round*/
@@ -111,12 +85,12 @@ function playRound(humanChoice, computerChoice) {
     }
 
     scoreDiv.textContent=`Player Score: ${humanScore} || Computer Score: ${computerScore}`;//Score Update
-    // Game Winner Logic
-     if(humanScore===5){
-        winnerDiv.textContent="Congratulations! You Win The Game";
-     }
-     else if(computerScore===5){
-        winnerDiv.textContent="Sorry! Next time, Computer wins the Game";
-     }
 
+    // Game Winner Logic
+    if(humanScore===5){
+        winnerDiv.textContent="Congratulations! You Win The Game";
+    }
+    else if(computerScore===5){
+        winnerDiv.textContent="Sorry! Next time, Computer wins the Game";
+    }
 } 
